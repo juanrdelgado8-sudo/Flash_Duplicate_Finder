@@ -111,19 +111,21 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun hashUri(uri: Uri): String? = try {
-        val digest = MessageDigest.getInstance("SHA-256")
-        val stream = contentResolver.openInputStream(uri) ?: return null
-        stream.use { input ->
-            val buffer = ByteArray(64 * 1024)
-            while (true) {
-                val count = input.read(buffer)
-                if (count < 0) break
-                digest.update(buffer, 0, count)
+    private fun hashUri(uri: Uri): String? {
+        return try {
+            val digest = MessageDigest.getInstance("SHA-256")
+            val stream = contentResolver.openInputStream(uri) ?: return null
+            stream.use { input ->
+                val buffer = ByteArray(64 * 1024)
+                while (true) {
+                    val count = input.read(buffer)
+                    if (count < 0) break
+                    digest.update(buffer, 0, count)
+                }
             }
-        }
-        digest.digest().joinToString("") { "%02x".format(it) }
-    } catch (_: Exception) { null }
+            digest.digest().joinToString("") { "%02x".format(it) }
+        } catch (_: Exception) { null }
+    }
 
     private fun showGroups(groups: List<List<MediaItem>>) {
         results.removeAllViews()
