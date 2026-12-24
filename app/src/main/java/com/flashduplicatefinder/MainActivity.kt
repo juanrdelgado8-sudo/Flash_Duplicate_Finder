@@ -17,13 +17,14 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.ComponentActivity
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.documentfile.provider.DocumentFile
 import java.security.MessageDigest
 import java.util.concurrent.Executors
 
-class MainActivity : Activity() {
+class MainActivity : ComponentActivity() {
     private data class MediaItem(val uri: Uri, val name: String, val source: String, val hash: String, val usb: Boolean)
     private val worker = Executors.newSingleThreadExecutor()
     private val checks = mutableMapOf<MediaItem, CheckBox>()
